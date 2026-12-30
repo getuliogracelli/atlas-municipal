@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Atlas Municipal para QGIS: manual de uso</title>
+<meta name="author" content="Getúlio Gracelli Júnior">
+<style>
+@page { size: A4; margin: 20mm 19mm 20mm 19mm;
+  @bottom-left { content: "Atlas Municipal para QGIS · Manual de uso"; font: 7.5pt "Segoe UI", sans-serif; color: #6b7680 }
+  @bottom-right { content: counter(page); font: 600 8.5pt "Segoe UI", sans-serif; color: #22303c } }
+@page capa { margin: 0; @bottom-left { content: "" } @bottom-right { content: "" } }
+* { box-sizing: border-box }
+body { font: 10pt/1.5 "Segoe UI", "Open Sans", sans-serif; color: #22303c; margin: 0; -webkit-print-color-adjust: exact }
+h1, h2, .capa h1 { font-family: Georgia, serif; line-height: 1.15 }
+h1 { font-size: 21pt; margin: 0 0 5mm; padding-bottom: 3mm; border-bottom: .5mm solid #22303c; break-before: page; break-after: avoid }
+h1 small { display: block; font: 600 8pt "Segoe UI", sans-serif; color: #b3372b; text-transform: uppercase; margin-bottom: 1mm }
+h2 { font-size: 13pt; margin: 7mm 0 2mm; break-after: avoid }
+p { margin: 0 0 2.6mm } li { margin-bottom: 1.3mm } ul, ol { margin: 0 0 3mm; padding-left: 6mm }
+a { color: #1f5f93 }
+b { font-weight: 600 }
+.capa { page: capa; height: 296.9mm; background: #22303c; color: #fff; position: relative; overflow: hidden }
+.capa img { width: 210mm; height: 186mm; object-fit: cover; display: block }
+.capa .t { padding: 13mm 20mm 0 }
+.capa .t i { display: block; width: 28mm; height: .8mm; background: #d0473a; margin-bottom: 6mm }
+.capa h1 { break-before: auto; border: 0; font-size: 34pt; margin: 0 0 2mm; padding: 0 }
+.capa p { color: #d5dbe0; font-size: 12pt; margin: 0 }
+.capa .a { position: absolute; left: 20mm; right: 20mm; bottom: 13mm; font-size: 10pt }
+.capa .a span { display: block; font-size: 7.5pt; color: #aab4bc; margin-top: 2mm }
+.sumario { list-style: none; padding: 0 } .sumario li { border-bottom: .2mm solid #d5dadd; padding: 1.7mm 0; margin: 0 }
+.sumario a { color: inherit; text-decoration: none; display: flex } .sumario b { width: 9mm; color: #b3372b }
+.tela { position: relative; display: block; margin: 0 auto 2mm } .tela img { width: 100%; display: block; border: .25mm solid #b9c1c7 }
+.n { display: inline-flex; align-items: center; justify-content: center; width: 5mm; height: 5mm; border-radius: 50%; background: #b3372b; color: #fff; font: 700 8pt/1 "Segoe UI", sans-serif; vertical-align: -.8mm }
+.tela .n { position: absolute; transform: translate(-50%, -50%); border: .3mm solid #fff; width: 5.6mm; height: 5.6mm }
+figure { margin: 3mm 0 5mm; break-inside: avoid } figcaption { font-size: 8pt; color: #5a6670; text-align: center }
+.lado { display: grid; grid-template-columns: 70mm 1fr; gap: 7mm; align-items: start; break-inside: avoid }
+.lado figure { margin: 0 }
+.chave { list-style: none; padding: 0 } .chave li { display: grid; grid-template-columns: 7mm 1fr; margin-bottom: 2.2mm }
+.nota { background: #f3f5f6; border-radius: 1.5mm; padding: 3.2mm 4.5mm; margin: 4mm 0; break-inside: avoid } .nota p:last-child { margin: 0 }
+.nota.alerta { background: #fbefed }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 2mm 0 5mm } th { text-align: left; border-bottom: .4mm solid #22303c; padding: 1.4mm 2mm 1.4mm 0 }
+td { border-bottom: .2mm solid #d5dadd; padding: 1.6mm 3mm 1.6mm 0; vertical-align: top } tr { break-inside: avoid } td:first-child { width: 36% }
+.pags { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 4mm 0; break-inside: avoid } .pags figure { margin: 0 }
+.pags img { width: 100%; display: block; border: .25mm solid #b9c1c7 }
+.junto { break-before: auto; margin-top: 12mm }
+code { font: 9pt Consolas, monospace }
+</style>
+</head>
+<body>
+
+<section class="capa">
+  <img src="img/capa_fundo.jpg" alt="Imagem de satélite de Juiz de Fora com o limite municipal">
+  <div class="t"><i></i><h1>Atlas Municipal</h1><p>Extensão para QGIS · Manual de uso · Versão {versao}</p></div>
+  <div class="a"><b>Getúlio Gracelli Júnior</b><br>Extensão criada com o Claude Code, da Anthropic
+    <span>Imagem: Juiz de Fora (MG). Contains modified Copernicus Sentinel data 2026. Limite: IBGE.</span></div>
+</section>
+
+<h1>Sumário</h1>
+<ul class="sumario">
+  <li><a href="#s1"><b>1</b>O que a ferramenta faz</a></li>
+  <li><a href="#s2"><b>2</b>Instalar</a></li>
+  <li><a href="#s3"><b>3</b>Gerar os mapas</a></li>
+  <li><a href="#s4"><b>4</b>Revisar os textos</a></li>
+  <li><a href="#s5"><b>5</b>Escolher as fotografias</a></li>
+  <li><a href="#s6"><b>6</b>Gerar o livro e imprimir</a></li>
+  <li><a href="#s7"><b>7</b>Arquivos gerados e ajustes no QGIS</a></li>
+  <li><a href="#s8"><b>8</b>Fontes dos dados</a></li>
+  <li><a href="#s9"><b>9</b>Licenças: o que você pode fazer com o atlas</a></li>
+  <li><a href="#s10"><b>10</b>Limites dos dados</a></li>
+  <li><a href="#s11"><b>11</b>Problemas e soluções</a></li>
+  <li><a href="#s12"><b>12</b>Autoria, contato e como citar</a></li>
+</ul>
+<div class="nota"><p><b>Resumo para quem tem pressa.</b> Escolha o estado, o município e a pasta. Clique em <b>1. Gerar mapas</b>
+e espere alguns minutos. Clique em <b>2. Revisar textos e fotos</b>, confira os textos e marque as fotos. Clique em
+<b>3. Gerar livro</b>. O PDF abre sozinho.</p></div>
+
+<h1 id="s1"><small>Seção 1</small>O que a ferramenta faz</h1>
+<p>O Atlas Municipal monta, dentro do QGIS, o atlas de qualquer município brasileiro. Ele busca dados oficiais e abertos
+na internet, desenha os mapas e monta um livro A4 em PDF, com capa, sumário, textos, gráficos, fotografias e fontes.</p>
+<div class="pags">
+  <figure><img src="img/p_capa.jpg" alt=""><figcaption>Capa</figcaption></figure>
+  <figure><img src="img/p_numeros.jpg" alt=""><figcaption>Município em números</figcaption></figure>
+  <figure><img src="img/p_altimetria.jpg" alt=""><figcaption>Mapa altimétrico</figcaption></figure>
+  <figure><img src="img/p_geologia.jpg" alt=""><figcaption>Geologia</figcaption></figure>
+  <figure><img src="img/p_uso.jpg" alt=""><figcaption>Uso do solo</figcaption></figure>
+  <figure><img src="img/p_populacao.jpg" alt=""><figcaption>População</figcaption></figure>
+  <figure><img src="img/p_historia.jpg" alt=""><figcaption>História</figcaption></figure>
+  <figure><img src="img/p_fotos.jpg" alt=""><figcaption>Fotografias</figcaption></figure>
+</div>
+<h2>O que entra no atlas</h2>
+<ul>
+  <li><b>Situação:</b> o município no Brasil, no estado e entre os vizinhos.</li>
+  <li><b>Imagem:</b> o município visto por satélite e a área urbana da sede.</li>
+  <li><b>Relevo e águas:</b> modelo digital de terreno, altimetria com curvas de nível, declividade e hidrografia.</li>
+  <li><b>Geografia física:</b> geologia, unidades de relevo, solos, vegetação, bioma e clima, nas cores oficiais do IBGE.</li>
+  <li><b>Ocupação:</b> uso do solo, rodovias e ferrovias, densidade dos vizinhos e densidade por setor censitário.</li>
+  <li><b>Textos e gráficos:</b> história, geografia física, população e economia. Personalidades e fatos curiosos são escritos por você.</li>
+  <li><b>Fotografias:</b> antigas e atuais, do Wikimedia Commons ou suas.</li>
+</ul>
+<p>Bioma e clima só viram mapa quando o município tem mais de uma classe. Com uma só, o texto diz qual é.</p>
+
+<h1 id="s2"><small>Seção 2</small>Instalar</h1>
+<h2>Do que você precisa</h2>
+<ul>
+  <li>QGIS 3.28 ou mais novo, da série 3. Ele é gratuito: <a href="https://qgis.org">qgis.org</a>. Os testes foram feitos no QGIS 3.40, no Windows.</li>
+  <li>Internet durante a geração dos mapas e do livro.</li>
+  <li>Espaço em disco: reserve 1 GB por município.</li>
+</ul>
+<p>Não é preciso criar conta, ter chave de acesso nem pagar por serviço algum.</p>
+<h2>Instalar pelo arquivo ZIP</h2>
+<ol>
+  <li>Baixe o arquivo <code>atlas_municipal-{versao}.zip</code>. Não descompacte.</li>
+  <li>No QGIS, abra o menu <b>Complementos</b> e clique em <b>Gerenciar e instalar complementos</b>.</li>
+  <li>Na lista à esquerda, clique em <b>Instalar a partir do ZIP</b>.</li>
+  <li>Em <b>Arquivo ZIP</b>, escolha o arquivo baixado e clique em <b>Instalar Complemento</b>.</li>
+</ol>
+<figure><div class="tela" style="width:135mm"><img src="img/zip.png" alt="Janela de complementos do QGIS"></div>
+<figcaption>Janela de complementos do QGIS, na opção de instalar a partir do ZIP.</figcaption></figure>
+<h2>Instalar pelo repositório do QGIS</h2>
+<p>Quando a extensão estiver publicada no repositório oficial, basta abrir a mesma janela, clicar em <b>Tudo</b>, procurar
+por <b>Atlas Municipal</b> e clicar em <b>Instalar</b>. As atualizações passam a ser avisadas pelo próprio QGIS.</p>
+<h2>Abrir a ferramenta</h2>
+<p>Clique no botão <b>Atlas Municipal</b> na barra de ferramentas (um livro aberto com um mapa) ou use o menu
+<b>Complementos &gt; Atlas Municipal</b>. O painel abre à direita. Esse menu também traz o <b>Manual de uso</b> e o <b>Sobre</b>.</p>
+
+<h1 id="s3"><small>Seção 3 · Passo 1</small>Gerar os mapas</h1>
+<div class="lado">
+  <figure><div class="tela" data-tela="painel" data-pontos="estado,municipio,pasta,mapas,revisar,livro,abrir,manual"></div>
+  <figcaption>O painel do Atlas Municipal.</figcaption></figure>
+  <ul class="chave">
+    <li><span class="n">1</span><span><b>Estado.</b> Escolha na lista ou digite parte do nome.</span></li>
+    <li><span class="n">2</span><span><b>Município.</b> A lista muda conforme o estado.</span></li>
+    <li><span class="n">3</span><span><b>Pasta.</b> Onde o atlas será guardado. Cada município ganha uma subpasta própria.</span></li>
+    <li><span class="n">4</span><span><b>1. Gerar mapas.</b> Baixa os dados e faz todos os mapas, sem mais perguntas.</span></li>
+    <li><span class="n">5</span><span><b>2. Revisar textos e fotos.</b> Fica disponível depois dos mapas.</span></li>
+    <li><span class="n">6</span><span><b>3. Gerar livro.</b> Monta o PDF.</span></li>
+    <li><span class="n">7</span><span><b>Abrir pasta.</b> Mostra os arquivos prontos.</span></li>
+    <li><span class="n">8</span><span><b>Manual</b> e, ao lado, <b>Sobre</b>, com versão e autoria.</span></li>
+  </ul>
+</div>
+<h2>Quanto tempo leva</h2>
+<p>Um município comum leva de 3 a 6 minutos, conforme a internet. Um muito grande demora mais: Altamira (PA), o maior do
+país, levou 14 minutos no teste. Você pode continuar usando o QGIS enquanto os dados são baixados. O botão <b>Cancelar</b>
+interrompe a qualquer momento, e o que já foi baixado fica guardado para a próxima vez.</p>
+<h2>Quando termina</h2>
+<p>O quadro branco do painel resume o resultado: quantos mapas saíram e o que faltou, se algo faltou. Os mapas já estão
+prontos em PDF e PNG, na pasta <code>mapas</code>, mesmo que você não queira montar o livro.</p>
+<figure><div class="tela" style="width:150mm"><img src="img/qgis.png" alt="QGIS com o atlas de Juiz de Fora"></div>
+<figcaption>O QGIS depois de gerar os mapas de Juiz de Fora (MG). Contains modified Copernicus Sentinel data 2026; IBGE.</figcaption></figure>
+<h2>Opções</h2>
+<p>Clique em <b>Opções</b> para abrir estas três escolhas. Se não mexer nelas, a ferramenta usa os valores recomendados.</p>
+<div class="lado">
+  <figure><div class="tela" data-tela="opcoes" data-pontos="mes,imagem,mapbiomas" data-corte="0.36"></div></figure>
+  <ul class="chave">
+    <li><span class="n">1</span><span><b>Imagem do município.</b> Sentinel-2, 10 m. A imagem é a mediana de várias datas do mês, o que
+      elimina as nuvens. No automático, usa o mês com menos nuvens do último ano.</span></li>
+    <li><span class="n">2</span><span><b>Imagem da sede.</b> Esri, mais nítida, mas com direitos reservados; ou Sentinel-2, de licença
+      aberta. Veja a seção 9 antes de decidir.</span></li>
+    <li><span class="n">3</span><span><b>Arquivo do MapBiomas.</b> Opcional. Baixe o GeoTIFF no site do MapBiomas e indique aqui.
+      Sem ele, o mapa de uso do solo vem do ESA WorldCover 2021.</span></li>
+  </ul>
+</div>
+
+<h1 id="s4"><small>Seção 4 · Passo 2</small>Revisar os textos</h1>
+<p>Os textos são rascunhos feitos com dados oficiais. Eles só entram no livro depois que uma pessoa confere. Clique em
+<b>2. Revisar textos e fotos</b>.</p>
+<figure><div class="tela" style="width:128mm" data-tela="textos" data-pontos="autor,t0,t1,t2"></div>
+<figcaption>Revisão do texto de geografia física.</figcaption></figure>
+<ul class="chave">
+  <li><span class="n">1</span><span><b>Elaboração.</b> O nome da pessoa ou instituição que assina o atlas. Aparece na capa e nos mapas.</span></li>
+  <li><span class="n">2</span><span><b>Texto.</b> Corrija, corte e complete à vontade. Cada linha vira um parágrafo.</span></li>
+  <li><span class="n">3</span><span><b>Fonte.</b> Se acrescentar informações, acrescente também de onde vieram.</span></li>
+  <li><span class="n">4</span><span><b>Conferi este texto.</b> Marque para o texto entrar no livro.</span></li>
+</ul>
+<h2>Uma aba para cada seção</h2>
+<table><tr><th>Aba</th><th>O que vem pronto</th></tr>
+<tr><td>História</td><td>O histórico do município publicado pela Biblioteca do IBGE.</td></tr>
+<tr><td>Geografia física, População, Economia</td><td>Um resumo escrito com os números do IBGE e das outras fontes do atlas.</td></tr>
+<tr><td>Personalidades, Fatos curiosos</td><td>Vêm em branco, porque não há fonte oficial nacional. Escreva o texto e informe a fonte. Se ficarem em branco, não entram no livro.</td></tr></table>
+<p>Clique em <b>Salvar</b> ao terminar. Você pode parar e voltar outro dia: escolha o mesmo município e a mesma pasta, e tudo reaparece.</p>
+<div class="nota"><p><b>Dica.</b> Confira datas, nomes e números, sobretudo na história. O texto do IBGE pode ser antigo ou ter erros de digitação.</p></div>
+
+<h1 id="s5"><small>Seção 5 · Passo 2</small>Escolher as fotografias</h1>
+<p>Na aba <b>Fotografias</b> aparecem imagens de licença livre do Wikimedia Commons. Nem todas interessam ao atlas. Nenhuma
+entra no livro sem que você marque.</p>
+<figure><div class="tela" style="width:138mm" data-tela="fotos" data-pontos="filtro,busca,lista,f_legenda,b_traduzir,f_manter,b_descartar"></div>
+<figcaption>Escolha das fotografias. Imagens: Willsterman Sottani, CC BY-SA 4.0, e HVL, CC BY 4.0, via Wikimedia Commons.</figcaption></figure>
+<ul class="chave">
+  <li><span class="n">1</span><span><b>Filtro.</b> Mostra as fotos disponíveis, as que estão no livro, as com legenda a traduzir ou as descartadas.</span></li>
+  <li><span class="n">2</span><span><b>Busca.</b> Procura na legenda e na autoria.</span></li>
+  <li><span class="n">3</span><span><b>Lista.</b> Marque a caixa para a foto entrar no livro. Clique na foto para ver ampliada e editar.</span></li>
+  <li><span class="n">4</span><span><b>Legenda.</b> Edite para dizer o que a foto mostra.</span></li>
+  <li><span class="n">5</span><span><b>Abrir no Google Tradutor.</b> Abre o navegador com a legenda original.</span></li>
+  <li><span class="n">6</span><span><b>Manter a legenda como está.</b> Para nomes próprios ou quando o aviso estiver errado.</span></li>
+  <li><span class="n">7</span><span><b>Descartar foto.</b> Tira da lista. Para recuperar, use o filtro <b>Descartadas</b>.</span></li>
+</ul>
+<h2>Legendas em outra língua</h2>
+<p>Quando a legenda não está em português, a foto traz o aviso <b>Traduzir</b>. Se você a marcar, será preciso escrever a
+legenda em português ou marcar <b>Manter a legenda como está</b> antes de salvar.</p>
+<h2>Usar as suas fotos</h2>
+<p>Clique em <b>Acrescentar foto minha</b>, escolha o arquivo e preencha legenda, autoria e fonte. Use só fotos suas ou com
+autorização de quem as fez. Se houver pessoas identificáveis, peça a autorização delas também.</p>
+
+<h1 id="s6"><small>Seção 6 · Passo 3</small>Gerar o livro e imprimir</h1>
+<p>Clique em <b>3. Gerar livro</b>. Se alguma parte ainda não foi conferida, a ferramenta avisa o que ficará de fora e pergunta
+se você quer continuar. O PDF abre ao terminar e fica na pasta <code>livro</code>. Você pode gerar quantas vezes quiser.</p>
+<h2>Mandar para a gráfica</h2>
+<ul>
+  <li><b>Formato:</b> A4 em pé. O PDF tem 216 × 303 mm porque inclui 3 mm de sangria em cada lado. Não há marcas de corte.</li>
+  <li><b>Páginas:</b> o total é sempre múltiplo de 4. Se sobrarem páginas, elas saem como folhas de anotações.</li>
+  <li><b>Encadernação:</b> a margem interna é maior que a externa. Imprima em frente e verso.</li>
+  <li><b>Cores:</b> o arquivo está em RGB. Se a gráfica pedir CMYK, ela converte.</li>
+</ul>
+<div class="nota"><p><b>Peça uma prova impressa antes da tiragem.</b> As cores do papel mudam em relação à tela, principalmente nas imagens de satélite.</p></div>
+<h2>Imprimir em casa ou no escritório</h2>
+<p>Na janela de impressão, escolha papel A4 e a opção de ajustar à página. A escala numérica dos mapas deixa de ser exata,
+mas a escala gráfica continua valendo. Para manter a escala, imprima em tamanho real: a impressora corta só a sangria.</p>
+
+<h1 id="s7"><small>Seção 7</small>Arquivos gerados e ajustes no QGIS</h1>
+<table><tr><th>Pasta ou arquivo</th><th>Conteúdo</th></tr>
+<tr><td><code>livro/</code></td><td>O livro em PDF</td></tr>
+<tr><td><code>mapas/</code></td><td>Cada mapa em PDF e PNG, para usar em relatórios e apresentações</td></tr>
+<tr><td><code>dados/shp</code>, <code>dados/geojson</code></td><td>As camadas vetoriais, para abrir em qualquer programa de mapas</td></tr>
+<tr><td><code>dados/raster</code></td><td>Relevo, declividade, uso do solo e imagem Sentinel-2</td></tr>
+<tr><td><code>imagens/</code>, <code>graficos/</code></td><td>Fotos, brasão, bandeira e gráficos</td></tr>
+<tr><td><code>atlas.json</code></td><td>Textos, números, fontes e escolhas. Não apague: é o que permite continuar depois</td></tr>
+<tr><td><code>projeto.qgz</code></td><td>Projeto do QGIS, criado quando você começa com um projeto vazio</td></tr>
+<tr><td><code>LICENCA.txt</code></td><td>A licença do atlas</td></tr></table>
+<h2>Mudar um mapa</h2>
+<ol>
+  <li>No QGIS, abra o menu <b>Projeto &gt; Layouts</b> e escolha o mapa, por exemplo <b>Atlas: Geologia</b>.</li>
+  <li>Mude o que quiser: título, cores, posição da legenda.</li>
+  <li>Exporte pelo próprio layout, em <b>Layout &gt; Exportar como PDF</b>.</li>
+</ol>
+<div class="nota alerta"><p><b>Atenção.</b> Ao clicar de novo em <b>1. Gerar mapas</b> ou <b>3. Gerar livro</b>, a ferramenta refaz os
+layouts dela, e os ajustes feitos à mão se perdem. Antes de ajustar, duplique o layout e dê outro nome. Textos editados e
+fotos escolhidas não se perdem.</p></div>
+
+<h1 id="s8"><small>Seção 8</small>Fontes dos dados</h1>
+<table><tr><th>Tema</th><th>Fonte</th></tr>
+<tr><td>Limites, rios, rodovias, ferrovias, localidades</td><td>IBGE, base cartográfica contínua BC250, 2025. Nos municípios muito grandes, BCIM</td></tr>
+<tr><td>Geologia, relevo, solos, vegetação</td><td>IBGE, Banco de Dados e Informações Ambientais (BDiA), com a simbologia oficial</td></tr>
+<tr><td>Bioma e clima</td><td>IBGE, Biomas (1:250.000) e Mapa de Clima (1:5.000.000)</td></tr>
+<tr><td>Área urbana</td><td>IBGE, Áreas Urbanizadas do Brasil, 2022</td></tr>
+<tr><td>Altitude, declividade, curvas de nível</td><td>ANADEM, 30 m (UFRGS e ANA)</td></tr>
+<tr><td>Uso do solo</td><td>ESA WorldCover 2021, 10 m, ou o arquivo do MapBiomas indicado por você</td></tr>
+<tr><td>População, domicílios, setores</td><td>IBGE, Censo 2022 e estimativas da população</td></tr>
+<tr><td>Economia</td><td>IBGE: PIB dos Municípios, Cadastro de Empresas, produção agrícola e pecuária</td></tr>
+<tr><td>História</td><td>IBGE, Biblioteca</td></tr>
+<tr><td>Imagens de satélite</td><td>Copernicus Sentinel-2, 10 m; Esri World Imagery, só como fundo dos mapas da sede</td></tr>
+<tr><td>Fotos, brasão e bandeira</td><td>Wikimedia Commons, só com licença livre</td></tr></table>
+<p>Cada mapa traz as fontes que usou, e o livro termina com a lista completa, com endereço e data de acesso.</p>
+
+<h1 id="s9"><small>Seção 9</small>Licenças: o que você pode fazer com o atlas</h1>
+<table><tr><th>O quê</th><th>Regra</th></tr>
+<tr><td>A extensão</td><td>Gratuita e de código aberto: GPL, versão 2 ou posterior.</td></tr>
+<tr><td>O atlas que você gera</td><td>CC BY-NC-SA 4.0. Todos podem usar, copiar e adaptar, com crédito, sem vender e com a mesma licença.</td></tr>
+<tr><td>Dados, textos e fotos de terceiros</td><td>Mantêm a licença de origem, escrita no atlas.</td></tr>
+<tr><td>Imagem da Esri</td><td>Todos os direitos reservados. Não entra na licença aberta.</td></tr></table>
+<h2>Esri ou Sentinel-2 no mapa da sede?</h2>
+<p>A Esri publica <a href="https://doc.esri.com/en/arcgis-online/latest/reference/static-maps.html">regras para mapas impressos e em PDF</a>.
+Elas aceitam uso pessoal, uso interno, trabalhos acadêmicos e obras de governo, entre outros, sempre com o crédito que a ferramenta
+já escreve no mapa. Venda e usos não listados pedem permissão da Esri. As regras não dizem se quem não tem conta na Esri também está coberto.</p>
+<div class="nota"><p><b>Como escolher.</b> Se o atlas vai circular livremente na internet ou ser reaproveitado por outras pessoas,
+escolha <b>Sentinel-2</b>. O mapa perde detalhe, mas todo o conteúdo pode ser compartilhado.</p></div>
+
+<h1 id="s10" class="junto"><small>Seção 10</small>Limites dos dados</h1>
+<ul>
+  <li><b>Não substitui documento oficial.</b> Limites, áreas e distâncias são informativos. Não servem para demarcação, licenciamento nem obra.</li>
+  <li><b>Escala dos dados.</b> Rios, estradas, geologia e solos foram levantados em 1:250.000. Em município pequeno, o mapa avisa quando está mais ampliado que o dado.</li>
+  <li><b>Clima.</b> O mapa do IBGE é de 1:5.000.000. Serve para a região, não para detalhes do município.</li>
+  <li><b>Geologia.</b> A cor indica a idade da rocha, como nos mapas do IBGE. Unidades da mesma idade têm a mesma cor; a sigla as distingue.</li>
+  <li><b>Data da imagem da Esri.</b> Vale para o centro da sede. As bordas podem ser de outro dia.</li>
+  <li><b>Fotos e brasão.</b> Vêm de um acervo colaborativo. Confira se mostram mesmo o município.</li>
+  <li><b>Aviso de tradução.</b> É automático e pode errar em legendas muito curtas.</li>
+</ul>
+
+<h1 id="s11"><small>Seção 11</small>Problemas e soluções</h1>
+<table><tr><th>O que aconteceu</th><th>O que fazer</th></tr>
+<tr><td>A lista de estados não carrega</td><td>Verifique a internet. Em rede de empresa ou escola, o acesso pode estar bloqueado: peça a liberação dos sites do IBGE.</td></tr>
+<tr><td>O painel diz “Não foi possível obter”</td><td>Uma fonte estava fora do ar. Os outros mapas saíram. Espere um pouco e clique de novo em <b>1. Gerar mapas</b>: o que já chegou é aproveitado.</td></tr>
+<tr><td>“Não há imagens Sentinel-2 no período”</td><td>Em <b>Opções</b>, volte para o mês automático ou escolha outro mês.</td></tr>
+<tr><td>A imagem do município tem manchas de nuvem</td><td>Escolha um mês da estação seca em <b>Opções &gt; Imagem do município</b>.</td></tr>
+<tr><td>“A imagem de fundo da Esri não respondeu”</td><td>Tente de novo mais tarde ou escolha <b>Sentinel-2</b> em <b>Opções &gt; Imagem da sede</b> e gere os mapas outra vez.</td></tr>
+<tr><td>“Está aberto em outro programa?”</td><td>Feche o PDF ou a camada que está aberta e tente de novo.</td></tr>
+<tr><td>“O mapa de uso do solo não cobre o município ou usa outra legenda”</td><td>Baixe do MapBiomas o mapa de cobertura que inclua o município, em GeoTIFF, sem mudar os códigos das classes.</td></tr>
+<tr><td>Um texto não apareceu no livro</td><td>Abra a revisão e marque <b>Conferi este texto</b>. Ele precisa ter conteúdo e fonte.</td></tr>
+<tr><td>Não encontro o botão da ferramenta</td><td>Em <b>Complementos &gt; Gerenciar e instalar complementos &gt; Instalados</b>, confira se o Atlas Municipal está marcado.</td></tr>
+<tr><td>“Erro inesperado”</td><td>Abra <b>Exibir &gt; Painéis &gt; Mensagens de log</b>, copie o texto da aba da ferramenta e relate o problema (seção 12).</td></tr></table>
+
+<h1 id="s12"><small>Seção 12</small>Autoria, contato e como citar</h1>
+<div class="lado" style="grid-template-columns: 82mm 1fr">
+  <figure><div class="tela"><img src="img/sobre.png" alt="Janela Sobre o Atlas Municipal"></div><figcaption>Janela <b>Sobre</b>, no painel.</figcaption></figure>
+  <div><p>O Atlas Municipal foi criado por <b>Getúlio Gracelli Júnior</b>, com o <b>Claude Code</b>, ferramenta de programação com
+  inteligência artificial da Anthropic.</p>
+  <p>É um projeto independente e gratuito, sem vínculo com a Anthropic, o IBGE, a Esri ou as outras fontes de dados. É oferecido sem garantia.</p></div>
+</div>
+<h2>Relatar um problema ou sugerir melhoria</h2>
+<p>Use a página do projeto: <a href="https://github.com/getuliogracelli/atlas-municipal/issues">github.com/getuliogracelli/atlas-municipal/issues</a>.
+Informe o município, a versão do QGIS, a versão da ferramenta e o que o painel mostrou.</p>
+<h2>Como citar a ferramenta</h2>
+<div class="nota"><p>GRACELLI JÚNIOR, Getúlio. <b>Atlas Municipal</b>: extensão para QGIS. Versão {versao}. {ano}. Criada com o Claude Code, da Anthropic.
+Disponível em: https://github.com/getuliogracelli/atlas-municipal. Acesso em: dia mês ano.</p></div>
+<h2>Como citar um atlas gerado</h2>
+<p>Cite quem assina o atlas, o título, o ano e a licença. Se usar um mapa ou número isolado, cite também a fonte original, que está na página.</p>
+<h2>Imagens deste manual</h2>
+<p>Mapas e textos do atlas de Juiz de Fora (MG), feitos com dados do IBGE, ANADEM (UFRGS e ANA), ESA WorldCover 2021 e Copernicus Sentinel-2
+(contains modified Copernicus Sentinel data 2026). Fotografias: Wikimedia Commons, com autoria junto da imagem ou na página reproduzida.
+Texto do manual: CC BY-NC-SA 4.0.</p>
+
+<script>
+const G = {geo};
+for (const t of document.querySelectorAll("[data-tela]")) {
+  const g = G[t.dataset.tela], corte = +(t.dataset.corte || 1);
+  const caixa = document.createElement("div");
+  caixa.style.cssText = `position:relative;overflow:hidden;aspect-ratio:${g.w}/${g.h * corte}`;
+  caixa.innerHTML = `<img src="img/${t.dataset.tela}.png" alt="">`;
+  t.append(caixa);
+  t.dataset.pontos.split(",").forEach((k, i) => {
+    const [x, y, w, h] = g[k], n = document.createElement("span");
+    n.className = "n"; n.textContent = i + 1;
+    n.style.left = 100 * (x + (w > 500 && h < 100 ? w * .5 : w > 250 && h < 100 ? w * .86 : w > 500 || h > 100 ? w * .5 : k === "filtro" ? w * .7 : w + 9)) / g.w + "%";
+    n.style.top = 100 * (y + h * .5) / (g.h * corte) + "%";
+    t.append(n);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dist/
+exemplo/
+docs/plano.md
+docs/manual/_pronto.html
+.env*
