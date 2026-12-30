@@ -17,7 +17,7 @@ O passo a passo completo, com telas, está no [manual de uso](atlas_municipal/ma
 ## Instalar
 
 1. No QGIS (3.28 ou mais novo, da série 3), abra **Complementos > Gerenciar e instalar complementos > Instalar a partir do ZIP**.
-2. Escolha o arquivo `atlas_municipal-1.2.0.zip`, da página de versões (Releases), e clique em **Instalar complemento**.
+2. Escolha o arquivo `atlas_municipal-1.2.1.zip`, da página de versões (Releases), e clique em **Instalar complemento**.
 3. O botão **Atlas Municipal** aparece na barra de ferramentas. Ele abre o painel à direita.
 
 ## Usar

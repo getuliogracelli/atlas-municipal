@@ -4,9 +4,9 @@ qgisMinimumVersion=3.28
 qgisMaximumVersion=3.99
 description=Gera o atlas de um município brasileiro: mapas prontos e livro em PDF. | Generates a print-ready atlas of any Brazilian municipality.
 about=Escolha o estado e o município. A extensão busca dados oficiais e abertos (IBGE, ANADEM, Sentinel-2, ESA WorldCover, Wikimedia Commons, com fundo Esri World Imagery), gera os mapas com escala, norte, grade, legenda, projeção e fonte, e rascunha textos que você valida e complementa. No fim, monta um livro A4 em PDF com sangria. Não usa chave, conta nem serviço pago. Precisa de internet. Atlas gerado sob CC BY-NC-SA 4.0; código sob GPL 2 ou posterior. Criada por Getúlio Gracelli Júnior com o Claude Code, da Anthropic. Projeto independente, sem vínculo com a Anthropic nem com as fontes de dados. | English: pick a Brazilian state and municipality; the plugin downloads official and open data, builds about 20 maps (location, satellite, terrain, slope, hydrography, geology, soils, vegetation, climate, land cover, roads, census) with scale, grid, legend and sources, drafts texts for you to review, and exports an A4 book in PDF. Interface in Portuguese. No account or API key; internet required. Created by Getúlio Gracelli Júnior with Claude Code, by Anthropic.
-version=1.2.0
+version=1.2.1
 author=Getúlio Gracelli Júnior
-email=
+email=caipira.geografo@gmail.com
 category=Plugins
 homepage=https://github.com/getuliogracelli/atlas-municipal
 repository=https://github.com/getuliogracelli/atlas-municipal
@@ -15,6 +15,7 @@ tags=brazil,municipality,book,census,atlas,município,ibge,mapa,censo,relevo,sen
 icon=icone.svg
 experimental=False
 hasProcessingProvider=no
-changelog=1.2.0 - Autoria, janela Sobre e manual de uso em PDF, no painel e no menu.
+changelog=1.2.1 - E-mail de contato.
+  1.2.0 - Autoria, janela Sobre e manual de uso em PDF, no painel e no menu.
   1.1.0 - Cores oficiais do IBGE nos mapas de geologia, relevo, solos, vegetação, bioma e clima. Imagem da sede com toda a mancha urbana, com fundo Esri ou Sentinel-2, no lugar do CBERS-4A. Limite municipal visível sobre as imagens. Textos justificados. Fotografias com prévia grande, filtros, descarte e aviso de legenda a traduzir.
   1.0.0 - Primeira versão.

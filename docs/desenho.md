@@ -1,6 +1,6 @@
 # Atlas Municipal: desenho
 
-Situação: **aprovado pelo usuário e construído** (versão atual: 1.2.0).
+Situação: **aprovado pelo usuário e construído** (versão atual: 1.2.1).
 
 ## Para que serve
 
